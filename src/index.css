@@ -1,0 +1,224 @@
+@import 'leaflet/dist/leaflet.css';
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #f8fafc;
+  --color-brand-dark: #0f172a;
+  --color-brand-card: #ffffff;
+  --color-brand-border: #e2e8f0;
+  --color-brand-border-medium: #cbd5e1;
+  --color-brand-teal: #0284c7;
+  --color-brand-teallight: #0369a1;
+  --color-brand-text: #0f172a;
+  --color-brand-muted: #64748b;
+  --color-brand-muted-dark: #475569;
+  
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  
+  --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 1px 4px 0 rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  overflow-x: hidden;
+}
+
+/* ─── Cards & Panels ──────────────────────────────────────────────────────── */
+.card-glow {
+  background: var(--color-brand-card);
+  border: 1px solid var(--color-brand-border);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-glow:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.glass-panel {
+  background: var(--color-brand-card);
+  border: 1px solid var(--color-brand-border);
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── Form Inputs & Dropdowns ─────────────────────────────────────────────── */
+select, input {
+  font-family: inherit;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ─── Leaflet Container & GIS Theming ─────────────────────────────────────── */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: #f1f5f9 !important;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+}
+
+.leaflet-bar {
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.leaflet-bar a {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #f8fafc !important;
+  color: #0284c7 !important;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: none !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid var(--color-brand-border) !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px !important;
+  line-height: 1.4 !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #ffffff !important;
+  border: 1px solid var(--color-brand-border) !important;
+}
+
+/* ─── Map Pipe Network Glow Effects ──────────────────────────────────────── */
+.glow-water-pipe {
+  filter: drop-shadow(0 0 2px #0284c7);
+  animation: pulse-pipe 3s infinite ease-in-out;
+}
+
+.glow-sewer-pipe {
+  filter: drop-shadow(0 0 2px #9333ea);
+  animation: pulse-pipe 3.5s infinite ease-in-out;
+}
+
+@keyframes pulse-pipe {
+  0%, 100% {
+    opacity: 0.7;
+    stroke-width: 2.2px;
+  }
+  50% {
+    opacity: 1;
+    stroke-width: 3px;
+  }
+}
+
+/* ─── Mobile sidebar overlay ──────────────────────────────────────────────── */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+
+/* ─── Responsive map container ────────────────────────────────────────────── */
+.dashboard-map-container {
+  min-height: 340px;
+  height: clamp(340px, 48vh, 580px);
+}
+
+@media (min-width: 1280px) {
+  .dashboard-map-container {
+    height: clamp(440px, 52vh, 640px);
+  }
+}
+
+/* ─── Semantic Typography Scale Classes ───────────────────────────────────── */
+.app-page-title {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--color-brand-text);
+  letter-spacing: -0.02em;
+}
+
+.app-page-subtitle {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--color-brand-muted);
+}
+
+.app-section-title {
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--color-brand-text);
+  letter-spacing: -0.01em;
+}
+
+.app-card-title {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--color-brand-text);
+}
+
+.app-kpi-label {
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-brand-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.app-kpi-value {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--color-brand-text);
+  letter-spacing: -0.02em;
+}
