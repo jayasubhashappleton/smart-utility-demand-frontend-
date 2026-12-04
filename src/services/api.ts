@@ -978,13 +978,25 @@ export const api = {
     context?: any;
     confirmed_action?: any;
   }) => {
-    // FastAPI backend route expects { message: string } in ChatApiRequest
+    const cleanHistory = Array.isArray(payload.history)
+      ? payload.history
+          .filter((m) => m && typeof m.content === 'string' && m.content.trim().length > 0)
+          .map((m) => ({
+            role: m.role === 'user' ? 'user' : 'assistant',
+            content: m.content,
+            timestamp: m.timestamp,
+          }))
+      : [];
+
     const res = await apiClient.post('/api/chat', {
-      message: payload.message
+      message: payload.message,
+      session_id: payload.session_id,
+      history: cleanHistory,
+      context: payload.context,
     });
     return {
       message: res.data.message,
-      session_id: payload.session_id || 'mtmc-session-active',
+      session_id: res.data.session_id || payload.session_id || 'mtmc-session-active',
       status: res.data.status,
       intent: res.data.intent,
       tool_called: res.data.tool_called

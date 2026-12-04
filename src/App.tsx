@@ -17,7 +17,7 @@ import {
   DataManager, 
   ModelIntel, 
   Settings, 
-  Profile, 
+  // Profile, 
   InfrastructureGaps, 
   Drainage
   // LandingPage, 
@@ -47,8 +47,8 @@ const VALID_TABS = [
   'alerts',
   'data-manager',
   'model-intel',
-  'settings',
-  'profile'
+  'settings'
+  // 'profile'
 ];
 
 const getInitialTab = (): string => {
@@ -520,8 +520,8 @@ function App() {
             onSimulationToggle={setSimulationMode}
           />
         );
-      case 'profile':
-        return <Profile onNavigate={handleTabChange} />;
+      // case 'profile':
+      //   return <Profile onNavigate={handleTabChange} />;
       default:
         return (
           <Dashboard

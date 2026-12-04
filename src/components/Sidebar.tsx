@@ -10,7 +10,9 @@ import {
   UrbanGrowthIcon,
   FloodRiskIcon,
   InfrastructureGapsNavIcon,
-  CivicAlertsNavIcon
+  CivicAlertsNavIcon,
+  DataPipelineIcon,
+  ModelIntelIcon
 } from './icons/GeoIcons';
 import { useAuth } from '../context/AuthContext';
 import { UserPermissions } from '../types/auth';
@@ -32,6 +34,7 @@ interface NavItem {
 interface NavGroup {
   section: string;
   items: NavItem[];
+  requiresDataAccess?: boolean;
 }
 
 // Consolidated Navigation Structure with GeoUtilityAI Branded Icons
@@ -60,6 +63,14 @@ const navGroups: NavGroup[] = [
       { id: 'infrastructure-gaps', name: 'Infrastructure Gaps', icon: InfrastructureGapsNavIcon },
       { id: 'alerts', name: 'Civic Alerts', icon: CivicAlertsNavIcon },
     ]
+  },
+  {
+    section: 'DATA & PREDICTIVE',
+    requiresDataAccess: true,
+    items: [
+      { id: 'data-manager', name: 'Data Pipeline & Retraining', icon: DataPipelineIcon, permission: 'can_retrain_models' },
+      { id: 'model-intel', name: 'Model Intel & Drift', icon: ModelIntelIcon, permission: 'can_retrain_models' },
+    ]
   }
 ];
 
@@ -69,6 +80,15 @@ const SidebarContent: React.FC<{
   onClose?: () => void;
 }> = ({ activeTab, onTabChange, onClose }) => {
   const { user, hasPermission } = useAuth();
+
+  const canAccessDataAndModelIntel = Boolean(
+    hasPermission('can_manage_users') ||
+    hasPermission('can_delete_users') ||
+    hasPermission('can_manage_roles') ||
+    hasPermission('can_delete_roles') ||
+    user?.roleId === 2 ||
+    user?.roleId === 3
+  );
 
   return (
     <aside className="w-60 border-r border-slate-200 bg-white flex flex-col h-full flex-shrink-0 select-none">
@@ -90,6 +110,7 @@ const SidebarContent: React.FC<{
       <nav className="flex-1 overflow-y-auto py-2.5 px-2.5 space-y-3.5">
         {navGroups.map((group) => {
           if (group.items.length === 0) return null;
+          if (group.requiresDataAccess && !canAccessDataAndModelIntel) return null;
           return (
             <div key={group.section} className="space-y-0.5">
               {/* Section Heading */}
@@ -138,7 +159,8 @@ const SidebarContent: React.FC<{
         })}
       </nav>
 
-      {/* Bottom Officer Status Badge */}
+      {/* Bottom Officer Status Badge (Commented out) */}
+      {/*
       <div className="p-3 border-t border-slate-200 bg-slate-50/80">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-extrabold text-[10px] flex items-center justify-center flex-shrink-0">
@@ -150,6 +172,7 @@ const SidebarContent: React.FC<{
           </div>
         </div>
       </div>
+      */}
     </aside>
   );
 };

@@ -173,7 +173,8 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        {/* Profile Dropdown */}
+        {/* Profile Dropdown (Commented out for streamlined deployment) */}
+        {/*
         <div className="relative" ref={profileMenuRef}>
           <button
             onClick={() => setShowProfileMenu(prev => !prev)}
@@ -193,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {showProfileMenu && (
             <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 overflow-hidden text-slate-900 animate-in fade-in duration-150">
-              {/* Header */}
+              {/* Header *\/}
               <div className="px-4 py-3 bg-slate-50 border-b border-slate-100">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-extrabold text-slate-900 truncate">{userName}</p>
@@ -205,7 +206,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <p className="text-[10px] text-slate-400 font-medium truncate">{userEmail}</p>
               </div>
 
-              {/* Profile Shortcut */}
+              {/* Profile Shortcut *\/}
               <div className="py-1 border-b border-slate-100">
                 <button
                   onClick={() => {
@@ -219,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               </div>
 
-              {/* SYSTEM & MLOPS SECTION - Strictly for Data Manager & Developer */}
+              {/* SYSTEM & MLOPS SECTION - Strictly for Data Manager & Developer *\/}
               <div className="py-1.5">
                 {canAccessDataAndModelIntel && (
                   <>
@@ -280,10 +281,10 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               </div>
 
-              {/* Divider */}
+              {/* Divider *\/}
               <div className="border-t border-slate-100 my-0.5" />
 
-              {/* Logout Option */}
+              {/* Logout Option *\/}
               <div className="py-1">
                 <button
                   onClick={handleSignOutClick}
@@ -296,6 +297,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           )}
         </div>
+        */}
 
       </div>
     </header>
